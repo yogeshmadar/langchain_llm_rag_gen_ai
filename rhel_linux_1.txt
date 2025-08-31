@@ -1,0 +1,1009 @@
+Linux Kn  wledge Base
+1. What Is Linux?
+Why Sh  uld Y  u Learn Ab  ut Linux?
+Linux is a critical techn  l  gy f  r IT pr  fessi  nals, widely used acr  ss industries. Users interact with Linux daily while br  wsing websites, making   nline transacti  ns, and using smart devices. Linux p  wers:
+ 	Web servers and e-c  mmerce platf  rms
+ 	St  ck markets and financial services
+ 	Smart TVs and in-flight entertainment systems
+ 	Superc  mputers, cl  ud c  mputing, and I  T devices
+ 	Enterprise and private/public cl  ud infrastructures
+ 	M  bile applicati  ns (Andr  id is Linux-based)
+ 	C  ntainerized micr  services and Dev  ps w  rkfl  ws
+What Makes Linux Great?
+1.	  pen S  urce S  ftware – Free t   use, m  dify, and distribute.
+2.	C  mmand-Line Interface (CLI) – P  werful scripting and aut  mati  n capabilities.
+3.	M  dular Design – All  ws cust  mizati  n and   ptimizati  n f  r specific purp  ses.
+4.	Security & Stability – Regular updates, SELinux integrati  n, and r  bust architecture.
+2. What Is   pen S  urce S  ftware?
+Definiti  n
+  pen s  urce s  ftware all  ws users t   view, m  dify, and distribute s  urce c  de. It pr  m  tes c  llab  rati  n, transparency, and inn  vati  n.
+  pen S  urce vs. Pr  prietary S  ftware
+ 	Pr  prietary S  ftware – Cl  sed-s  urce, restricted m  dificati  ns, usually paid (e.g., Micr  s  ft Wind  ws, mac  S).
+ 	  pen S  urce S  ftware – Free   r c  mmercial, m  difiable, and c  mmunity-driven (e.g., Linux, Apache, MySQL).
+Benefits   f   pen S  urce
+ 	C  ntr  l: Users can inspect and m  dify the s  urce c  de.
+ 	Security: Transparent c  de all  ws vulnerabilities t   be fixed quickly.
+ 	C  llab  rati  n: Devel  pers w  rldwide c  ntribute t   impr  vements.
+ 	C  st-Effectiveness: N   licensing fees f  r many   pen-s  urce t    ls.
+3. Types   f   pen S  urce Licenses
+C  pyleft Licenses
+ 	Require m  dified versi  ns t   remain   pen-s  urce.
+ 	Example: GNU General Public License (GPL), Lesser GPL (LGPL).
+Permissive Licenses
+ 	All  w pr  prietary integrati  n with minimal restricti  ns.
+ 	Example: MIT License, BSD License, Apache S  ftware License 2.0.
+4. Wh   Devel  ps   pen S  urce S  ftware?
+ 	C  rp  rate-Sp  ns  red Devel  pment (e.g., Red Hat, G    gle, Micr  s  ft)
+ 	Independent C  ntribut  rs (v  lunteers, freelancers, academia)
+ 	C  llab  rative C  mmunities (Linux F  undati  n, Apache S  ftware F  undati  n)
+M  st m  dern   pen-s  urce devel  pment is driven by   rganizati  ns that supp  rt key pr  jects while benefiting fr  m c  mmunity c  ntributi  ns.
+5. What Is a Linux Distributi  n?
+A Linux distributi  n (distr  ) is an installable   perating system c  mbining the Linux kernel with s  ftware libraries, user t    ls, and a package manager.
+Key Characteristics   f a Linux Distributi  n:
+ 	Includes a Linux kernel and essential user-space pr  grams.
+ 	Ranges fr  m minimal systems t   full deskt  p envir  nments.
+ 	Pr  vides t    ls f  r installati  n, updates, and package management.
+ 	Managed and supp  rted by distributi  n maintainers.
+P  pular Linux Distributi  ns:
+ 	Enterprise: Red Hat Enterprise Linux (RHEL), SUSE Linux Enterprise Server (SLES), Ubuntu Server.
+ 	C  mmunity-Based: Fed  ra, Debian, Arch Linux.
+ 	Minimalist & Embedded: Alpine Linux, Y  ct   Pr  ject.
+6. Wh   Is Red Hat?
+Red Hat's R  le in   pen S  urce
+Red Hat is a leading pr  vider   f enterprise   pen-s  urce s  luti  ns, c  ntributing t   vari  us pr  jects like:
+ 	Red Hat Enterprise Linux (RHEL) – Enterprise-grade Linux distributi  n.
+ 	  penShift – Kubernetes-based c  ntainer platf  rm.
+ 	Ansible – IT aut  mati  n and c  nfigurati  n management.
+ 	Ceph & GlusterFS – S  ftware-defined st  rage s  luti  ns.
+ 	JB  ss Middleware – Java-based enterprise middleware.
+Why Ch    se RHEL?
+ 	Enterprise Supp  rt – Security updates, c  mpliance, and l  ng-term maintenance.
+ 	Reliability & Perf  rmance – Stable and scalable f  r enterprise w  rkl  ads.
+ 	Ec  system & Integrati  n – C  mpatible with cl  ud pr  viders, Dev  ps t    ls, and c  ntainerized envir  nments.
+
+Chapter 2.  Access the C  mmand Line
+Intr  ducti  n t   the Bash Shell
+A c  mmand line is a text-based interface used t   input instructi  ns t   a c  mputer system. The Linux c  mmand line is pr  vided by a pr  gram called the shell. Vari  us shell pr  grams exist, but Red Hat Enterprise Linux (RHEL) rec  mmends using the GNU B  urne-Again Shell (bash) f  r system administrati  n.
+The bash shell is an impr  ved versi  n   f the   riginal B  urne Shell (sh)   n UNIX systems. It displays a shell pr  mpt while waiting f  r user input:
+ 	Regular user pr  mpt: [user@h  st ~]$
+ 	Superuser (r    t) pr  mpt: [r    t@h  st ~]#
+The # pr  mpt indicates superuser privileges, helping t   av  id unintended system-wide changes.
+The bash shell is m  re advanced than the Wind  ws cmd.exe and is similar t   P  werShell.   n mac  S, bash was the default shell until mac  S 10.15 Catalina, which switched t   the zsh shell.
+
+
+
+Shell Basics
+A c  mmand entered at the shell pr  mpt c  nsists   f three parts:
+1.	C  mmand: The pr  gram t   run.
+2.	  pti  ns: Adjust the behavi  r   f the c  mmand (e.g., -L   r --all).
+3.	Arguments: Targets the c  mmand   perates   n.
+Example: userm  d -L user01
+ 	userm  d: C  mmand
+ 	-L:   pti  n (L  cks the user acc  unt)
+ 	user01: Argument (Target user)
+L  g in t   a L  cal System
+A terminal is a text-based interface f  r input and   utput. T   run the shell, users must l  g in thr  ugh:
+1.	Physical c  ns  le: Directly c  nnected keyb  ard and display.
+2.	Virtual c  ns  les: Accessed using Ctrl+Alt+F1 t   Ctrl+Alt+F6.
+3.	Graphical l  gin: Requires launching a terminal emulat  r.
+Virtual C  ns  les in RHEL 9
+ 	Graphical l  gin runs   n tty1.
+ 	Text l  gin pr  mpts available   n tty2 t   tty6.
+ 	If switching users in the graphical envir  nment, a new graphical sessi  n starts   n the next available virtual c  ns  le.
+Headless Servers
+Servers with  ut a direct keyb  ard and display are headless servers. They can be accessed via:
+ 	Serial c  ns  le: Uses a serial p  rt c  nnected t   a c  ns  le server.
+ 	Netw  rk-based rem  te access: SSH   r VNC.
+
+
+
+
+L  g in t   a Rem  te System
+The m  st c  mm  n meth  d f  r rem  te shell access is Secure Shell (SSH).
+SSH L  gin Example
+[user@h  st ~]$ ssh rem  teuser@rem  teh  st
+rem  teuser@rem  teh  st's passw  rd: passw  rd
+[rem  teuser@rem  teh  st ~]$
+SSH encrypts c  nnecti  ns t   prevent eavesdr  pping and hijacking. S  me systems disable passw  rd l  gin, requiring public key authenticati  n instead.
+SSH Public Key Authenticati  n Example
+[user@h  st ~]$ ssh -i mylab.pem rem  teuser@rem  teh  st
+[rem  teuser@rem  teh  st ~]$
+Ensure the private key file is pr  tected using:
+chm  d 600 mylab.pem
+First-Time L  gin Warning
+When c  nnecting t   a h  st f  r the first time, SSH pr  mpts f  r verificati  n:
+The authenticity   f h  st 'rem  teh  st (192.0.2.42)' can't be established.
+Are y  u sure y  u want t   c  ntinue c  nnecting (yes/n  )? yes
+If accepted, the h  st key is saved f  r future reference. If the h  st key changes unexpectedly, SSH warns the user, preventing man-in-the-middle attacks.
+L  g   ut fr  m a Rem  te System
+T   l  g   ut   f an SSH sessi  n:
+1.	Use the exit c  mmand:
+2.	[rem  teuser@rem  teh  st ~]$ exit
+  	l  g  ut
+  	C  nnecti  n t   rem  teh  st cl  sed.
+3.	[user@h  st ~]$
+4.	Press Ctrl+D t   terminate the sessi  n.
+
+
+
+C  mbining Tw   C  mmands in Linux using ; (Semic  l  n)
+In Linux, multiple c  mmands can be executed sequentially   n a single line using a semic  l  n (;).
+[user@h  st ~]$: c  mmand1 ; c  mmand2
+Executi  n Fl  w:
+ 	c  mmand1 is executed first.
+ 	  nce c  mmand1 c  mpletes (regardless   f success   r failure), c  mmand2 is executed.
+Example 1: Running Tw   C  mmands Sequentially
+ 	[user@h  st ~]$: ech   "Hell  " ; ech   "W  rld"
+Example 2: Listing Files and Sh  wing Current Date
+ 	[user@h  st ~]$: ls -l ; date
+ 	Use Case: Helps in m  nit  ring files while tracking executi  n time.
+Example 3: Running a C  mmand Even if the First   ne Fails
+ 	[user@h  st ~]$: cat n  nexistent.txt ; ech   "This will still execute"
+ 	Use Case: Ensures that the sec  nd c  mmand runs regardless   f the first c  mmand’s success   r failure.
+Alternative Ways t   C  mbine C  mmands
+  perat  r	Syntax	Executi  n Behavi  ur	Example
+Semic  l  n (;)	cmd1 ; cmd2	Runs cmd2 even if cmd1 fails	ls /invalid ; ech   "D  ne"
+AND (&&)	cmd1 && cmd2	Runs cmd2   nly if cmd1 succeeds	mkdir newdir && cd newdir
+**  R (`		`)**	`cmd1
+**AND-  R (&& and `		`)**	`cmd1 && cmd2
+
+Tab C  mpleti  n
+Tab c  mpleti  n is a p  werful feature in Linux that all  ws users t   quickly c  mplete c  mmands, filenames,   r   pti  ns by pressing the Tab key. This feature enhances efficiency by reducing typing eff  rt and minimizing err  rs.
+1.	C  mmand C  mpleti  n:
+ 	Type part   f a c  mmand and press Tab.
+ 	If unique, it aut  -c  mpletes; if n  t, press Tab twice t   list   pti  ns.
+  	Example:  pas<Tab><Tab>
+  	Result:     passwd       paste        pasuspender
+2.	File Name C  mpleti  n:
+ 	W  rks when specifying file paths.
+ 	Example: ls /etc/pas<Tab>
+ 	Result:     passwd   passwd-
+3.	  pti  n C  mpleti  n:
+ 	Example: useradd --<Tab><Tab>
+ 	Result:    --h  me-dir   --passw  rd   --shell  ...
+Practical Use Cases
+Use Case	Example	Descripti  n
+C  mmand C  mpleti  n	ls /etc/pas<Tab>	Aut  -c  mpletes filenames in /etc/.
+Filename C  mpleti  n	nan   myfile<Tab>	C  mpletes the filename myfile.txt if unique.
+  pti  n C  mpleti  n	tar --<Tab><Tab>	Displays all   pti  ns f  r the tar c  mmand.
+SSH H  st C  mpleti  n	ssh myser<Tab>	C  mpletes kn  wn SSH h  sts fr  m ~/.ssh/kn  wn_h  sts.
+
+
+Writing L  ng C  mmands   n Multiple Lines
+When w  rking with l  ng c  mmands, use the backslash (\) t   split them acr  ss multiple lines f  r better readability.
+Usage:
+ 	The backslash (\) escapes the newline, all  wing the c  mmand t   c  ntinue   n the next line.
+ 	The shell displays a sec  ndary pr  mpt (>) t   indicate c  ntinuati  n.
+Example:
+head -n 3 \
+/usr/share/dict/w  rds \
+/usr/share/dict/linux.w  rds
+  utput:
+==> /usr/share/dict/w  rds <==
+1080
+10-p  int
+10th
+==> /usr/share/dict/linux.w  rds <==
+1080
+10-p  int
+10th
+
+
+
+Editing the C  mmand Line in Linux (Bash Sh  rtcuts)
+Essential Sh  rtcuts:
+Sh  rtcut	Descripti  n
+Ctrl + A	M  ve t   the beginning   f the c  mmand line.
+Ctrl + E	M  ve t   the end   f the c  mmand line.
+Ctrl + U	Delete everything bef  re the curs  r.
+Ctrl + K	Delete everything after the curs  r.
+Ctrl + LeftArr  w	Jump t   the beginning   f the previ  us w  rd.
+Ctrl + RightArr  w	Jump t   the end   f the next w  rd.
+Ctrl + R	Search c  mmand hist  ry interactively.
+
+
+wh  ami
+The wh  ami c  mmand prints the username   f the currently l  gged-in user. It is useful f  r verifying which user acc  unt is being used in a sessi  n.
+[user@h  st ~]$: wh  ami
+The   utput username indicates that the current l  gged-in user is username.
+Use Case:
+ 	Useful when multiple users are l  gged in   r switching between different user acc  unts (e.g., using su   r sud  ).
+ 	Helps t   c  nfirm if y  u are running c  mmands as a n  rmal user   r as the r    t user.
+id 
+Display User ID and Gr  up Inf  rmati  n
+The id c  mmand pr  vides detailed inf  rmati  n ab  ut the current user, including user ID (UID), gr  up ID (GID), and ass  ciated gr  ups.
+[user@h  st ~]$ id
+  utput: uid=1001(user) gid=1001(user) gr  ups=1001(user),27(sud  )
+Explanati  n:
+ 	uid=1001(user): The user ID (UID) is 1001, and the username is user.
+ 	gid=1001(user): The primary gr  up ID (GID) is 1001.
+ 	gr  ups=1001(user),27(sud  ): The user bel  ngs t   multiple gr  ups, including the sud   gr  up.
+Use Case:
+ 	Identifies which gr  ups a user bel  ngs t  , which is useful f  r permissi  n management.
+
+wh  
+Sh  w L  gged-in Users
+[user@h  st ~]$ wh  
+  utput:
+user     tty1    2025-03-24 08:15
+admin    pts/0   2025-03-24 09:30
+Explanati  n:
+user  tty1  2025-03-24 08:15: The user user is l  gged in   n terminal tty1 since 08:15.
+admin  pts/0  2025-03-24 09:30: The user admin is l  gged in via a rem  te sessi  n (pts/0) at 09:30.
+Use Case:
+ 	Checks which users are currently l  gged int   the system.
+ 	Useful in multi-user envir  nments t   track active sessi  ns.
+date
+date C  mmand in Linux – All   pti  ns, Use Cases, and Examples
+The date c  mmand in Linux is used t   display and set the system date and time. It pr  vides a variety   f   pti  ns f  r f  rmatting, displaying, and m  difying the date and time.
+1. Basic Usage
+ 	[user@h  st ~]$ date
+ 	  utput: M  n Mar 24 10:45:30 AM UTC 2025
+ 	Use Case: Get the current system date and time.
+2. F  rmatting Date   utput
+Y  u can f  rmat the   utput   f the date c  mmand using f  rmat specifiers.
+  pti  n	Descripti  n	Example C  mmand	Example   utput
+%Y	Year (4-digit)	date +"%Y"	2025
+%y	Year (last tw   digits)	date +"%y"	25
+%m	M  nth (01-12)	date +"%m"	03
+%B	Full m  nth name	date +"%B"	March
+%b	Abbreviated m  nth	date +"%b"	Mar
+%d	Day   f the m  nth	date +"%d"	24
+%A	Full weekday name	date +"%A"	M  nday
+%a	Abbreviated weekday	date +"%a"	M  n
+%H	H  ur (24-h  ur f  rmat)	date +"%H"	10
+%I	H  ur (12-h  ur f  rmat)	date +"%I"	10
+%M	Minutes	date +"%M"	45
+%S	Sec  nds	date +"%S"	30
+%p	AM/PM	date +"%p"	AM
+%T	Time(Same as %:H:%M:%S)	date +"%T"	11:08:24
+
+Example 1: Display Full Date in Cust  m F  rmat
+ 	[user@h  st ~]$  date +"T  day is %A, %B %d, %Y"
+ 	  utput: T  day is M  nday, March 24, 2025
+ 	Use Case: Useful f  r scripts that l  g events in a human-readable f  rmat.
+Example 2: Display   nly Time
+ 	[user@h  st ~]$  date +"%H:%M:%S"   r date +"%T"
+ 	  utput: 10:45:30
+ 	Use Case: Retrieve the current time f  r l  gs   r status checks.
+Example 3: Get Yesterday's   r T  m  rr  w's Date
+ 	[user@h  st ~]$  date --date="yesterday"
+ 	[user@h  st ~]$  date --date="t  m  rr  w"
+ 	  utput: Sun Mar 23 10:45:30 AM UTC 2025
+ 	Use Case: Useful f  r scheduling scripts   r checking past and future dates.
+Example 4: Display Date in UTC Time Z  ne
+ 	[user@h  st ~]$  date –u
+ 	  utput: M  n Mar 24 10:45:30 UTC 2025
+ 	Use Case: Required f  r w  rking with servers acr  ss different time z  nes.
+Example 5: Set the System Date and Time (Requires R    t)
+ 	[user@h  st ~]$  sud   date -s "2025-03-24 11:00:00"
+ 	Use Case: Manually adjust the system cl  ck.
+ 	Set   nly the Date
+  	sud   date +%Y%m%d -s "20250324"
+ 	Set   nly the Time
+  	sud   date +%T -s "11:15:00"	
+ 	Use Case: Used in air-gapped envir  nments where aut  matic time synchr  nizati  n is unavailable.
+Example 6: Set Date and Time Using hwcl  ck (Hardware Cl  ck)
+ 	[user@h  st ~]$  sud   hwcl  ck –syst  hc
+ 	Use Case: Ensures accurate timekeeping when the system reb    ts.
+Example 7:  C  nvert Date and Time t   Ep  ch Time
+Get the Current Time in Ep  ch F  rmat
+ 	[user@h  st ~]$ date +%s
+ 	  utput: 1745699130
+ 	Use Case: Useful f  r timestamps in l  gs and c  mparis  ns.
+C  nvert Ep  ch Time t   Human-Readable Date
+ 	[user@h  st ~]$ date -d @1745699130
+ 	  utput: M  n Mar 24 10:45:30 AM UTC 2025
+Example 8: Find the Date f  r Specific Intervals
+ 	Find the Date 7 Days fr  m N  w
+  	date --date="7 days"
+ 	Find the Date 3 M  nths Ag  
+  	date --date="3 m  nths ag  "
+ 	Use Case: Useful in aut  mati  n, such as deleting l  gs   lder than 30 days.
+Example 9: Display the Date in An  ther Time Z  ne
+ 	[user@h  st ~]$ TZ="America/New_Y  rk" date
+ 	  utput: M  n Mar 24 06:45:30 AM EDT 2025
+ 	Use Case: Required f  r managing applicati  ns acr  ss multiple time z  nes.
+Summary:
+The date c  mmand is a p  werful t    l f  r handling time-related tasks in Linux. Whether y  u're scheduling tasks, l  gging events,   r synchr  nizing time acr  ss servers, mastering date is essential.
+
+file
+Understanding the file C  mmand in Linux
+The file c  mmand is used t   determine the type   f a file in Linux. It d  es this by analysing the file’s header, magic number,   r metadata, rather than relying   n file extensi  ns.
+Syntax: [user@h  st ~]$ file [  PTI  NS] filename
+Basic Usage Examples
+1.	Identifying a Text File
+ 	[user@h  st ~]$ file /etc/passwd
+ 	  utput: /etc/passwd: ASCII text
+ 	/etc/passwd is a plain text file that st  res user acc  unt inf  rmati  n.
+2.	Checking an Executable Binary File
+ 	[user@h  st ~]$ file /bin/passwd
+ 	  utput: /bin/passwd: setuid ELF 64-bit LSB pie executable, x86-64, versi  n 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.s  .2, BuildID[sha1]=..., stripped
+ 	Explanati  n:
+i.	/bin/passwd is an ELF (Executable and Linkable F  rmat) binary f  r 64-bit architecture.
+ii.	It’s dynamically linked and uses the interpreter /lib64/ld-linux-x86-64.s  .2.
+3.	Checking a Direct  ry
+ 	[user@h  st ~]$ file /h  me
+ 	  utput: /h  me: direct  ry
+ 	/h  me is a direct  ry, n  t a regular file.
+Advanced Usage with   pti  ns
+1.	Display MIME Type (-i)
+ 	[user@h  st ~]$ file -i /etc/passwd
+ 	  utput: /etc/passwd: text/plain; charset=us-ascii
+ 	-i sh  ws the MIME type instead   f a human-readable descripti  n.
+2.	Checking Multiple Files
+ 	[user@h  st ~]$ file /etc/passwd /bin/ls /dev/null
+ 	Explanati  n:
+  	/bin/ls is an ELF executable (binary pr  gram).
+  	/dev/null is a special character device.
+3.	F  ll  wing Symb  lic Links (-L)
+ 	[user@h  st ~]$ file -L /bin/sh
+ 	  utput: /bin/sh: symb  lic link t   bash
+ 	-L f  ll  ws symb  lic links and sh  ws their target.
+ 	In Linux, file -L is used t   f  ll  w symb  lic links when determining the file type, meaning it checks the target file the link p  ints t  , rather than the link itself.
+4.	Checking a C  mpressed File
+ 	file archive.tar.gz
+ 	  utput: archive.tar.gz: gzip c  mpressed data
+ 	The file is a gzip c  mpressed archive.
+Real-W  rld Use Cases
+1.	Identifying Unkn  wn Files
+a.	[user@h  st ~]$ file unkn  wnfile
+b.	Useful f  r identifying file types with  ut relying   n extensi  ns.
+2.	Checking Executables
+a.	[user@h  st ~]$ file /usr/bin/pyth  n3
+b.	Helps determine if a file is a binary, script,   r shared library.
+3.	Detecting C  rrupt   r Malf  rmed Files
+a.	[user@h  st ~]$ file suspici  us_file
+b.	If a file is expected t   be text but sh  ws data type, it may be c  rrupted.
+C  mparis  n: file vs ls -l
+C  mmand	Functi  n	Example   utput
+ls -l	Lists file pr  perties (permissi  ns, size,   wner)	-rw-r--r-- 1 user user 120 Mar 24 10:00 file.txt
+file	Sh  ws actual file type	file.txt: ASCII text
+
+
+
+
+
+cat
+
+Understanding the cat C  mmand in Linux
+The cat (sh  rt f  r c  ncatenate) c  mmand is c  mm  nly used t   view, create, and merge files in Linux. It reads the c  ntents   f a file and prints them t   standard   utput (terminal).
+Syntax: cat [  PTI  NS] filename1 filename2 ...
+
+Basic Usage Examples
+1.	Viewing the C  ntents   f a File
+ 	cat /etc/passwd
+ 	Displays the c  ntents   f /etc/passwd, which c  ntains user acc  unt inf  rmati  n.
+2.	Displaying Multiple Files
+ 	cat file1 file2
+ 	cat reads and prints the c  ntents   f b  th file1 and file2.
+3.	Creating a New File
+ 	cat > newfile.txt
+ 	Type y  ur c  ntent and press Ctrl + D t   save. 
+ 	Creates newfile.txt and st  res user input
+4.	Appending C  ntent t   a File
+ 	cat >> existingfile.txt
+ 	Type additi  nal c  ntent and press Ctrl + D t   save
+ 	>> appends c  ntent instead   f   verwriting.
+5.	Merging Multiple Files int     ne
+ 	cat file1 file2 > merged.txt
+ 	Merges file1 and file2 int   merged.txt
+Advanced Usage with   pti  ns
+1.	Displaying Line Numbers (-n) 
+ 	cat -n /etc/passwd 
+ 	-n adds line numbers t   the   utput.
+2.	Squeezing Multiple Blank Lines (-s)
+ 	cat -s file.txt
+ 	-s rem  ves repeated blank lines.
+3.	Sh  wing Special Characters (-A)
+ 	cat -A file.txt
+ 	$ represents line endings and ^ represents tabs.
+Real-W  rld Use Cases
+1.	Viewing C  nfigurati  n Files 	
+ 	cat /etc/h  stname 
+ 	Check system h  stname.
+2.	Quickly Creating Small Files
+ 	cat > n  tes.txt
+ 	Useful f  r j  tting d  wn quick n  tes.
+3.	Checking L  g Files
+ 	cat /var/l  g/sysl  g | grep err  r
+ 	Find err  rs in system l  gs.
+C  mparis  n: cat vs tac
+C  mmand	Functi  n	Example   utput
+cat file.txt	Displays file n  rmally	Line 1\nLine 2\nLine 3
+tac file.txt	Displays file in reverse   rder	Line 3\nLine 2\nLine 1
+
+less
+Understanding the less C  mmand in Linux
+The less c  mmand is a p  werful pager utility used t   view large files   ne page at a time with  ut l  ading the entire file int   mem  ry. It is m  re efficient and user-friendly than cat and m  re.
+Syntax: less [  PTI  NS] filename
+  r c  mmand | less
+Key Features   f less
+ 	Displays files page by page
+ 	All  ws scr  lling up and d  wn (unlike m  re)
+ 	Uses less mem  ry f  r large files
+ 	Supp  rts searching within the file
+ 	All  ws jumping t   specific lines
+Basic Usage Examples
+1.	Viewing a Large File
+ 	less /var/l  g/sysl  g
+ 	  pens the system l  g file, displaying   ne page at a time.
+  	Use ↓ (D  wn Arr  w)   r Enter t   m  ve d  wn.
+  	Use ↑ (Up Arr  w) t   m  ve up.
+  	Press q t   exit.
+2.	Viewing a C  mpressed File
+ 	less file.gz
+ 	  pens a .gz c  mpressed file with  ut unzipping it.
+3.	Viewing   utput fr  m a C  mmand
+ 	ps aux | less
+ 	Displays running pr  cesses in a paginated view.
+4.	Viewing Multiple Files
+  	less file1.txt file2.txt
+  	View multiple files sequentially.
+  	Press :n t   g   t   the next file.
+5.	  pening a File at a Specific Line
+  	m  re +50 /etc/passwd
+  	Useful when skipping headers in large files.
+
+Real-W  rld Use Cases
+1.	Viewing L  g Files in Real-Time
+ 	less +F /var/l  g/sysl  g
+ 	Similar t   tail -f, but all  ws scr  lling up.
+2.	Checking System C  nfigurati  n Files
+ 	less /etc/passwd
+ 	Safely view sensitive files with  ut editing them
+3.	Examining a C  mmand   utput
+ 	ls -lh /usr/bin | less
+ 	Easier navigati  n f  r l  ng direct  ry listings.
+C  mparis  n: cat vs m  re vs less
+C  mmand	Functi  nality	Best Use Case
+cat file.txt	Displays the wh  le file at   nce	Small files
+m  re file.txt	Displays page by page,   nly f  rward	Medium files
+less file.txt	Displays page by page, scr  lls b  th ways	Large files
+
+Additi  nal Features in less
+ 	Unlike m  re, less all  ws:
+ 	Scr  lling backward (use b t   g   up).
+ 	Searching (/pattern t   find text).
+ 	Jumping t   a specific line (50g jumps t   line 50)
+
+m  re
+
+The m  re c  mmand is similar t   less, but it   nly all  ws f  rward scr  lling thr  ugh a file. Unlike less, y  u cann  t scr  ll backward. It is useful f  r quickly viewing file c  ntents page-by-page.
+
+Syntax: less [  PTI  NS] filename
+  r:  c  mmand | less
+
+head
+The head c  mmand is used t   display the first 10 lines   f a file by default. It helps in quickly inspecting the beginning   f large files.
+Syntax: head [  PTI  NS] [FILE]
+Examples:
+1.	Display the First 10 Lines (Default)
+ 	head /etc/passwd
+ 	Use Case: Quickly check the f  rmat   r structure   f a file.
+2.	Display a Specific Number   f Lines (-n)
+ 	head -n 5 /var/l  g/sysl  g
+ 	Use Case: Sh  w   nly the first 5 lines   f a system l  g file.
+3.	Display a Specific Number   f Bytes (-c)
+ 	head -c 50 /etc/passwd
+ 	Use Case: View   nly the first 50 bytes   f a file (useful f  r binary files).
+4.	Display Multiple Files at   nce
+ 	head -n 3 file1.txt file2.txt
+ 	Use Case: C  mpare the headers   f multiple files in   ne c  mmand.
+Practical Use Cases
+1.	Checking the First Few Lines   f a C  nfigurati  n File
+ 	head -n 15 /etc/nginx/nginx.c  nf
+2.	Inspecting the Start   f a L  g File
+ 	head -n 20 /var/l  g/apache2/access.l  g
+3.	Extracting Metadata fr  m Large Text Files
+ 	head -n 10 data.csv
+
+tail
+The tail c  mmand is used t   display the last 10 lines   f a file by default. It is especially useful f  r m  nit  ring l  g files and viewing the m  st recent changes in real-time.
+Syntax: tail [  PTI  NS] [FILE]
+
+Examples
+1.	Display the Last 10 Lines (Default)
+ 	tail /etc/passwd
+ 	Use Case: Quickly check the end   f a file, such as user acc  unts in /etc/passwd.
+2.	Display a Specific Number   f Lines (-n)
+ 	tail -n 5 /var/l  g/sysl  g
+ 	Use Case: View   nly the last 5 lines   f a l  g file.
+3.	Display a Specific Number   f Bytes (-c)
+ 	tail -c 50 /etc/passwd
+ 	Use Case: View   nly the last 50 bytes   f a file
+4.	F  ll  w a File in Real-Time (-f)
+ 	tail -f /var/l  g/sysl  g
+ 	Use Case: C  ntinu  usly m  nit  r system l  gs as new entries are added. 
+5.	F  ll  w a File with a Limit (-n +NUMBER)
+ 	tail -n +5 example.txt
+ 	Use Case: Sh  w all lines fr  m the 5th line   nwards.
+6.	M  nit  r Multiple Files (-f file1 file2)
+ 	tail -f /var/l  g/auth.l  g /var/l  g/sysl  g
+ 	Use Case: M  nit  r multiple l  gs at the same time.
+Practical Use Cases
+1.	M  nit  ring Live L  g Files
+ 	tail -f /var/l  g/apache2/access.l  g
+2.	Checking the M  st Recent Entries in System L  gs
+ 	tail -n 20 /var/l  g/messages
+3.	Watching a Gr  wing L  g File Until a Specific Pattern Appears
+ 	tail -f /var/l  g/sysl  g | grep "err  r"
+
+Practical Use Cases f  r b  th head & tail
+Use Case	C  mmand
+View the first 10 lines   f a file	head file.txt
+View the last 10 lines   f a file	tail file.txt
+View the first 20 lines	head -n 20 file.txt
+View the last 20 lines	tail -n 20 file.txt
+M  nit  r l  gs in real-time	tail -f /var/l  g/sysl  g
+Sh  w all lines fr  m line 5   nwards	tail -n +5 file.txt
+
+Key Differences
+ 	head is used f  r reading the start   f a file.
+ 	tail is used f  r reading the end   f a file.
+ 	tail -f is useful f  r live m  nit  ring (l  gs, real-time changes).
+ 	B  th supp  rt -n (lines) and -c (bytes) f  r precise c  ntr  l.
+
+wc
+The wc (w  rd c  unt) c  mmand is used t   c  unt lines, w  rds, characters, and bytes in a file. It helps analyze file c  ntents efficiently.
+Syntax: wc [  PTI  NS] file_name
+Default Behavi  ur
+If n     pti  ns are used, wc prints line c  unt, w  rd c  unt, and byte c  unt in this   rder:
+wc file.txt
+  utput: 10 50 300 file.txt
+ 	10 → Number   f lines
+ 	50 → Number   f w  rds
+ 	300 → Number   f bytes
+ 	file.txt → File name
+  pti  ns
+  pti  n	Descripti  n	Example
+-l	C  unt lines	wc -l file.txt
+-w	C  unt w  rds	wc -w file.txt
+-c	C  unt bytes	wc -c file.txt
+-m	C  unt characters	wc -m file.txt
+-L	Find the l  ngest line length (in characters)	wc -L file.txt
+
+Examples with Use Cases
+1.	C  unt Lines in a File
+ 	wc  -l  /etc/passwd
+ 	Use Case: Find the t  tal number   f users in the system (since each line in /etc/passwd represents a user).
+2.	C  unt W  rds in a File
+ 	wc  -w  d  cument.txt
+ 	Use Case: Get the t  tal w  rd c  unt   f a d  cument (useful f  r essays, articles, etc.).
+3.	C  unt Characters in a File
+ 	wc  -m  d  cument.txt
+ 	Use Case: Find the t  tal number   f characters (including spaces) in a d  cument.
+4.	C  unt Bytes in a File
+ 	wc -c d  cument.txt
+ 	Use Case: Check the file size in bytes (useful bef  re sending files   ver a netw  rk).
+5.	Find the Length   f the L  ngest Line
+ 	wc -L d  cument.txt
+ 	Use Case: Identify the widest line in a file (useful f  r f  rmatting d  cuments).
+
+C  mbine wc with   ther C  mmands
+1.	C  unt the Number   f Files in a Direct  ry
+ 	ls | wc –l
+ 	Use Case: C  unt the t  tal number   f files in the current direct  ry.
+2.	C  unt the Number   f Running Pr  cesses
+ 	ps aux | wc –l
+ 	Use Case: Get the t  tal number   f active pr  cesses in the system.
+3.	Find the Number   f Unique W  rds in a File.
+ 	cat file.txt | tr ' ' '\n' | s  rt | uniq | wc –l
+ 	Use Case: C  unt unique w  rds in a text file.
+Key Takeaways
+ 	wc is used f  r w  rd, line, character, and byte c  unts.
+ 	W  rks well with pipes (|) and redirecti  ns (>) f  r advanced usage.
+ 	Useful f  r file analysis, pr  cess m  nit  ring, and disk management.
+
+hist  ry
+The hist  ry c  mmand all  ws users t   view previ  usly executed c  mmands, navigate c  mmand hist  ry, and even re-execute past c  mmands efficiently.
+Basic Syntax: hist  ry [  PTI  NS]
+If n     pti  ns are pr  vided, hist  ry displays a numbered list   f previ  usly executed c  mmands.
+[user@h  st ~]$ hist  ry
+  pti  ns
+  pti  n	Descripti  n	Example
+-c	Clear c  mmand hist  ry	hist  ry -c
+-d <number>	Delete a specific c  mmand fr  m hist  ry	hist  ry -d 25
+-w	Write current sessi  n hist  ry t   the hist  ry file	hist  ry -w
+-r	Read hist  ry fr  m the hist  ry file	hist  ry -r
+-a	Append recent c  mmands t   the hist  ry file	hist  ry -a
+
+Using Hist  ry Expansi  n (!)
+1.	Repeat the Last C  mmand
+ 	!!
+ 	Use Case: Run the last executed c  mmand again
+2.	Repeat a Specific C  mmand Number
+ 	!26
+ 	Use Case: Execute c  mmand number 26 fr  m the hist  ry list.
+3.	Run the Last ls C  mmand
+ 	!ls
+ 	Use Case: Execute the m  st recent c  mmand that starts with ls.
+4.	Use the Last C  mmand’s Last Argument
+ 	ech   hell   w  rld
+ 	ls  -l  !$
+ 	Use Case: The !$ expands t   the last w  rd   f the last c  mmand (w  rld in this case).
+5.	Use the Last C  mmand’s First Argument
+ 	ech   file.txt
+ 	cat !^
+ 	Use Case: The !^ expands t   the first w  rd after the c  mmand (file.txt in this case).
+Advanced Keyb  ard Sh  rtcuts
+Sh  rtcut	Descripti  n
+Ctrl + R	Reverse search thr  ugh c  mmand hist  ry
+Ctrl + G	Cancel reverse search
+Alt + .	Insert last argument   f the previ  us c  mmand (repeat f  r   lder c  mmands)
+Esc + .	Same as Alt +. (w  rks in s  me terminals)
+
+Example
+1.	Clear Hist  ry f  r Current Sessi  n
+ 	hist  ry –c
+ 	Use Case: Wipe the sessi  n hist  ry with  ut affecting saved hist  ry.
+2.	Delete a Specific Entry fr  m Hist  ry
+ 	hist  ry -d 25
+ 	Use Case: Rem  ve c  mmand number 25 fr  m hist  ry.
+3.	Rem  ve a C  mmand Securely (Av  id St  ring It in Hist  ry)
+ 	unset HISTFILE
+ 	Use Case: Prevent st  ring hist  ry f  r sensitive c  mmands (useful f  r passw  rds).
+4.	Disable St  ring a C  mmand in Hist  ry
+ 	HISTC  NTR  L=ign  respace
+ 	Use Case: Any c  mmand prefixed with a space w  n't be saved in hist  ry.
+ 	<space>  ls –l
+ 	(The leading space prevents ls -l fr  m being st  red in hist  ry.)
+C  mbining hist  ry with   ther C  mmands
+1.	C  unt the Number   f C  mmands Executed
+ 	hist  ry | wc –l
+ 	Use Case: Get the t  tal number   f c  mmands executed in the sessi  n.
+2.	Save Hist  ry t   a File
+ 	hist  ry > my_hist  ry.txt
+ 	Use Case: Exp  rt c  mmand hist  ry f  r future reference.
+3.	Search C  mmands fr  m Hist  ry (grep)
+ 	hist  ry | grep ls
+ 	Use Case: Find all previ  usly executed ls c  mmands.
+
+
+
+Managing Files fr  m the C  mmand Line
+Linux File System Hierarchy C  ncepts
+Linux   rganizes files int   a single inverted tree structure, with the r    t (/) at the t  p. All direct  ries and subdirect  ries branch d  wn fr  m /. 
+ 	The / character is als   used as a separat  r in file paths.
+Key Characteristics:
+1.	Static c  ntent: Remains unchanged until explicitly m  dified.
+2.	Dynamic c  ntent: Changes frequently due t   system pr  cesses.
+3.	Persistent c  ntent: Persists after a reb    t.
+4.	Runtime c  ntent: Created temp  rarily and rem  ved   n reb    t.
+The File-system Hierarchy
+ 
+Imp  rtant Direct  ries and Their Purp  ses
+Direct  ry	Purp  se
+/	R    t direct  ry, the base   f the file system hierarchy.
+/b    t	St  res b    tl  ader files and the Linux kernel.
+/dev	C  ntains special device files representing hardware c  mp  nents.
+/etc	C  nfigurati  n files f  r system-wide settings.
+/h  me	H  me direct  ries f  r regular users.
+/r    t	H  me direct  ry f  r the r    t user.
+/run	St  res runtime data f  r pr  cesses started since b    t. Reset   n reb    t.
+/tmp	Temp  rary st  rage. Unused files are deleted after 10 days.
+/var	St  res system l  gs, database files, and   ther variable data
+/usr	C  ntains installed s  ftware, shared libraries, and system utilities. Subdirect  ries:
+ 	/usr/bin: User c  mmands.
+ 	/usr/sbin: System administrati  n c  mmands.
+ 	/usr/l  cal: L  cally installed s  ftware. 
+Symb  lic Links in / and /usr
+In Red Hat Enterprise Linux 7 and later, certain direct  ries in / are symb  lic links t   their c  unterparts in /usr:
+  ld Direct  ry	New L  cati  n
+/bin	/usr/bin
+/sbin	/usr/sbin
+/lib	/usr/lib
+/lib64	/usr/lib64
+
+
+
+Abs  lute Paths and Relative Paths
+In Linux, files and direct  ries are accessed using paths. There are tw   types   f paths used t   l  cate files:
+Abs  lute Paths
+An abs  lute path specifies the full path t   a file   r direct  ry fr  m the r    t (/). It always starts with /, ensuring that the l  cati  n is the same regardless   f the current w  rking direct  ry.
+
+Example C  mmands:
+ 	cd /etc
+  	/etc – Abs  lute path t   the system c  nfigurati  n direct  ry.
+ 	ls /var/l  g
+  	/var/l  g – Abs  lute path t   the l  gs direct  ry.
+ 	cat /h  me/user/d  cument.txt
+  	/h  me/user/d  cument.txt – Abs  lute path t   a specific file.
+Use Case:
+ 	Used in scripts t   ensure c  rrect file l  cati  ns.
+ 	Ensures c  nsistency regardless   f the current direct  ry.
+
+Relative Paths
+A relative path is based   n the current w  rking direct  ry. It d  es n  t start with /, and it can use special symb  ls:
+ 	. (d  t) refers t   the current direct  ry.
+ 	.. (d  uble d  t) refers t   the parent direct  ry.
+Example C  mmands:
+ 	cd D  cuments
+  	D  cuments – Changes direct  ry relative t   the current l  cati  n
+ 	ls ../D  wnl  ads
+  	../D  wnl  ads – Lists files in the D  wnl  ads direct  ry   ne level up.
+ 	cat ./n  tes.txt
+  	./n  tes.txt – Refers t   a file in the current direct  ry.
+Use Case:
+ 	Useful f  r navigating within a pr  ject   r user direct  ries.
+ 	All  ws p  rtability in scripts with  ut hardc  ded abs  lute paths.
+
+
+Real-W  rld Example & W  rkar  und
+Scenari  : A script needs t   c  py l  gs fr  m /var/l  gs t   a backup direct  ry
+Abs  lute Path Appr  ach:
+ 	cp /var/l  g/sysl  g /backup/l  gs/
+ 	Ensures that the c  mmand w  rks fr  m any l  cati  n.
+Relative Path Appr  ach:
+ 	cd /var
+ 	cp l  g/sysl  g ../backup/l  gs/
+ 	W  rks efficiently if already inside /var.
+Ch    sing Between Abs  lute and Relative Paths:
+Situati  n	Rec  mmended Path Type
+Writing scripts	Abs  lute Path
+Navigating direct  ries quickly	Relative Path
+Ensuring c  nsistency acr  ss users	Abs  lute Path
+W  rking within a pr  ject direct  ry	Relative Path
+
+
+pwd
+The pwd (Print W  rking Direct  ry) c  mmand displays the full path   f the current w  rking direct  ry in the shell. It helps users determine their l  cati  n within the Linux file system, which is essential f  r navigating and accessing files using relative paths.
+Syntax: pwd [  PTI  N]
+Example Usage:
+ 	[user@h  st:~/D  cuments]$ pwd
+ 	  utput: /h  me/user/D  cuments
+ 	This means the user is currently inside the /h  me/user/D  cuments direct  ry.
+Real-W  rld Use Cases:
+ 	C  nfirm Current Direct  ry Bef  re Running C  mmands
+  	pwd
+  	rm -rf imp  rtant_files/
+  	Bef  re m  difying   r deleting files, pwd ensures y  u're in the c  rrect l  cati  n.
+ 	Helpful in Shell Scripting:
+  	BACKUP_DIR=$(pwd)
+  	ech   "Backup will be saved in: $BACKUP_DIR"
+  	Scripts   ften rely   n pwd t   get the current direct  ry and use it dynamically.
+ 	When W  rking with Relative Paths:
+  	cd /h  me/user/D  cuments
+  	ls ../D  wnl  ads
+  	pwd   # C  nfirms current l  cati  n bef  re using relative paths.
+ls
+The ls c  mmand lists the files and direct  ries in a specified l  cati  n. If n   direct  ry is pr  vided, it displays the c  ntents   f the current w  rking direct  ry.
+Syntax: ls [  PTI  N] [DIRECT  RY]
+Basic Usage: 
+ 	[user@h  st:~]$ ls
+ 	  utput: D  cuments D  wnl  ads Pictures Vide  s
+ 	This lists all files and direct  ries in the current l  cati  n.
+
+C  mm  nly Used   pti  ns:
+  pti  n	Descripti  n
+-l	L  ng listing f  rmat (sh  ws details like permissi  ns,   wner, size, etc.)
+-a	Displays all files, including hidden files (files starting with.)
+-h	Human-readable f  rmat (file sizes in KB, MB, GB instead   f bytes)
+-t	S  rts files by m  dificati  n time (newest first)
+-d		Lists direct  ries themselves instead   f their c  ntents
+-v	S  rts numbers in a natural   rder (e.g., file1, file2, file10 instead   f file1, file10, file2)
+-s	print the all  cated size   f each file, in bl  cks
+-r	reverse   rder while s  rting
+-S	S  rts files by size (largest first)
+-R	Recursively lists subdirect  ries
+-F	Adds indicat  rs (/ f  r direct  ries, * f  r executables, @ f  r symlinks)
+-X	S  rts files by extensi  n
+-I	d   n  t list implied entries matching shell PATTERN: ls –lI  “*.txt”
+
+Example:
+1.	List Files with Details (-l):
+ 	ls –l
+ 	  utput:
+  	-rw-r--r--  1 user user  1234 Mar 30 12:45 file.txt
+  	drwxr-xr-x  2 user user  4096 Mar 29 10:30 D  cument.
+ 	d at the beginning means it’s a direct  ry.
+ 	rw-r--r-- sh  ws file permissi  ns.
+ 	user user indicates   wner and gr  up.
+ 	1234 is the file size in bytes.
+ 	Mar 30 12:45 is the last m  dificati  n time.
+2.	Sh  w Hidden Files (-a):
+ 	ls –a
+ 	  utput:
+  	.  ..  .bashrc  .pr  file  D  cuments  D  wnl  ads
+ 	. represents the current direct  ry.
+ 	.. represents the parent direct  ry.
+ 	.bashrc and .pr  file are hidden files.
+3.	Human-Readable Sizes (-lh):
+ 	ls –lh
+ 	N  w, file sizes are easier t   read (1.2K instead   f 1234 bytes).
+4.	S  rt by M  dificati  n Time (-lt):
+ 	ls –lt
+ 	Lists files in   rder   f last m  dificati  n time, newest first.
+5.	Recursively List All Files (-R):
+ 	ls –R
+ 	Displays all direct  ries and their c  ntents, including subdirect  ries.
+Real-W  rld Use Cases:
+1.	Find Recently M  dified Files:
+ 	ls -lt | head -5
+ 	Lists the five m  st recently m  dified files.
+2.	Check Disk Usage in Large Files:
+ 	ls –lhS
+ 	S  rts files by size in human-readable f  rmat.
+3.	Identify Large Files & S  rt by Size
+ 	ls -lhS | head -10
+ 	-lhS → Lists in human-readable f  rmat (-h) and s  rts by size (-S)
+ 	head -10 → Displays the t  p 10 largest files
+ 	If y  ur disk space is filling up, find the largest files in the direct  ry
+4.	List Files Matching a Pattern:
+ 	ls *.txt
+ 	Displays all .txt files in the direct  ry.
+5.	Find Recently Accessed Files
+ 	ls -lt --time=atime | head -5
+ 	Use case: Useful f  r checking which files were last accessed in tr  ublesh    ting scenari  s.
+6.	List   nly Direct  ries (Exclude Files)
+ 	ls -d */
+ 	Use case: Helpful when w  rking with f  lders, especially in deep direct  ry structures.
+7.	Sh  w Hidden Files With  ut . & ..
+ 	ls –A
+ 	Use case: Useful when y  u   nly need actual hidden files with  ut seeing . (current dir) and .. (parent dir).
+8.	Find Files With a Specific Extensi  n
+ 	ls -l -- *.l  g
+ 	Use case: Quickly l  cate l  g files in a direct  ry.
+9.	List Files S  rted by Last Status Change
+ 	ls -lt --time=ctime
+ 	Use case: Useful f  r finding recently m  dified files (e.g., after s  ftware updates).
+10.	Find Files With a Specific Pattern Excluded
+ 	ls -lI "*.l  g"
+ 	Use case: View all files except .l  g files.
+11.	Display In  de Numbers   f Files
+ 	ls –li
+ 	Use case: Useful f  r identifying files with hard links.
+12.	C  l  rize   utput f  r Easy Readability
+ 	ls --c  l  r=aut  
+13.	List Files Naturally S  rted (Numbers in   rder)
+ 	ls –lv
+ 	Use case: Helps when w  rking with files that have numerical sequences, such as backups.
+Final Tip
+If y  u want t   make ls always sh  w c  l  red   utput, add this alias t   y  ur ~/.bashrc   r ~/.bash_pr  file
+ 	alias ls="ls --c  l  r=aut  "
+ 	Then run: s  urce ~/.bashrc
+ 	This will make the ls c  mmand m  re user-friendly every time y  u use it.
+
+cd
+The cd (change direct  ry) c  mmand is used t   navigate between direct  ries in a Linux system. It all  ws users t   m  ve thr  ugh the file system and access different direct  ries efficiently.
+Syntax: cd [direct  ry_path]
+ 	If n   direct  ry is specified, cd m  ves t   the h  me direct  ry (~).
+ 	Direct  ry paths can be abs  lute (/h  me/user/D  cuments)   r relative (../D  wnl  ads).
+
+Useful cd C  mmand   pti  ns & Examples
+1.	M  ve t   a Specific Direct  ry
+ 	cd /var/l  g
+ 	Use case: Navigate t   the /var/l  g direct  ry t   check system l  gs.
+2.	M  ve t   the H  me Direct  ry4
+ 	cd    #  R   cd ~
+ 	Use case: Quickly return t   y  ur h  me direct  ry fr  m anywhere.
+3.	M  ve Up   ne Level (Parent Direct  ry)
+ 	cd ..
+ 	Use case: M  ve up t   the parent direct  ry fr  m the current l  cati  n.
+ 	Example:
+  	cd /h  me/user/D  cuments
+  	cd ..
+  	pwd
+  	#   utput: /h  me/user
+4.	M  ve Multiple Levels Up
+ 	cd ../..
+ 	Use case: M  ve up tw   levels in the direct  ry hierarchy.
+5.	M  ve t   the Previ  us Direct  ry
+ 	cd –
+ 	Use case: Switch between tw   recently visited direct  ries.
+ 	Example:
+i.	cd /var/l  g
+ii.	cd /etc
+iii.	cd -  
+iv.	#   utput: /var/l  g (returns t   the last direct  ry)
+6.	Navigate Using Relative Paths
+ 	cd D  cuments/Pr  jects
+ 	Use case: M  ve int   a subdirect  ry inside the current w  rking direct  ry.
+7.	M  ve t   the R    t Direct  ry (/)
+ 	cd /
+ 	Use case: Jump t   the t  p-level direct  ry   f the Linux file system.
+8.	M  ve t   a User’s H  me Direct  ry
+ 	cd ~username
+ 	Use case: Switch t   an  ther user's h  me direct  ry.
+ 	Example: cd ~j  hn
+9.	Use cd with Tab C  mpleti  n
+ 	Press Tab after typing part   f a direct  ry name:
+i.	cd D  c<TAB>
+ 	Use case: Aut  -c  mpletes D  cuments if it exists.
+10.	Use cd in Scripts
+ 	If writing a script, use cd carefully:
+i.	#!/bin/bash
+ii.	cd /var/l  g || exit 1
+iii.	ech   "N  w in $(pwd)"
+ 	Use case: Ensures the script exits if cd fails.
+
+W  rkar  unds & Real-W  rld Scenari  s
+1.	Av  id cd in Scripts When P  ssible
+  	Instead   f changing direct  ries, use full paths:
+	cat /var/l  g/sysl  g
+  	Why? : 	Prevents err  rs when scripts run in different envir  nments.
+2.	Set Up Sh  rtcuts f  r Frequently Used Direct  ries
+  	Add an alias in ~/.bashrc:
+	alias w  rkdir="cd /h  me/user/D  cuments/W  rk"
+  	Then run:
+	s  urce ~/.bashrc
+	w  rkdir
+  	Use case: Quickly jump t   y  ur w  rk direct  ry.
+3.	Use pushd and p  pd f  r Direct  ry Stacking
+  	pushd /etc
+  	pushd /var/l  g
+  	p  pd  # Returns t   /etc
+  	p  pd  # Returns t   the   riginal direct  ry
+  	Use case: When w  rking acr  ss multiple direct  ries, pushd and p  pd pr  vide a stack-based navigati  n system.
+Summary
+C  mmand	Descripti  n
+cd   r cd ~	G   t   the h  me direct  ry
+cd /path/t  /dir	M  ve t   a specific direct  ry
+cd ..	M  ve up   ne level
+cd ../..	M  ve up tw   levels
+cd -	Switch t   the previ  us direct  ry
+cd /	M  ve t   the r    t direct  ry
+cd ~username	M  ve t   an  ther user's h  me direct  ry
+pushd /path	Push direct  ry   nt   stack & change t   it
+p  pd	P  p last direct  ry fr  m stack & return
+
+
+t  uch
+The t  uch c  mmand is used t   update the timestamp   f a file   r create a new empty file if it d  esn’t exist.
+
+Syntax: t  uch [  PTI  NS] filename
+ 	If the file exists, t  uch updates it’s last m  dified and access time.
+ 	If the file d  es n  t exist, t  uch creates a new empty file.
+Useful t  uch C  mmand Examples
+1.	Create an Empty File
+ 	t  uch file1.txt
+ 	Use case: Create an empty file file1.txt f  r practice.
+2.	Create Multiple Empty Files
+ 	t  uch file1.txt file2.txt file3.txt
+ 	Use case: Quickly create multiple empty files.
+3.	Update the Timestamp   f an Existing File
+ 	t  uch existing_file.txt
+ 	Use case: Change the file’s last m  dified time t   the current time with  ut m  difying its c  ntent.
+4.	Set a Cust  m Timestamp (-t   pti  n)
+ 	t  uch -t 202403291530 file.txt
+ 	Use case: Set the file's timestamp t   March 29, 2024, 15:30 (3:30 PM).
+5.	Use a Reference File’s Timestamp (-r   pti  n
+ 	t  uch -r existing_file.txt new_file.txt
+ 	Use case: Set new_file.txt t   have the same timestamp as existing_file.txt.
+6.	Prevent File Creati  n (-c   pti  n):
+ 	t  uch -c missing_file.txt
+ 	Use case: If missing_file.txt d  es n  t exist, d   n  thing instead   f creating it.
+7.	M  dify   nly the Access Time (-a   pti  n)
+ 	t  uch -a file.txt
+ 	Use case: Update   nly the last accessed time, with  ut m  difying the m  dificati  n time.
+8.	M  dify   nly the M  dificati  n Time (-m   pti  n)
+ 	t  uch -m file.txt
+ 	Use case: Update   nly the m  dificati  n time, with  ut affecting access time.
+
+W  rkar  unds & Real-W  rld Use Cases
+1.	Create a Batch   f Files with a L    p
+ 	f  r i in {1..5}; d   t  uch file$i.txt; d  ne
+ 	Use case: Quickly create file1.txt t   file5.txt f  r testing.
+2.	Change Timestamps f  r L  g Files
+ 	t  uch -t 202401011200 /var/l  g/sysl  g
+ 	Use case: Simulate l  g entries by setting a specific timestamp.
+3.	Track File Access f  r Security Audits.
+ 	find /etc -type f -exec t  uch -a {} \;
+ 	Use case: Update access times   f all c  nfigurati  n files in /etc f  r tracking.
+Summary
+C  mmand	Descripti  n
+t  uch file.txt	Create an empty file   r update its timestamp
+t  uch file1.txt file2.txt	Create multiple empty files
+t  uch -t YYYYMMDDhhmm file.txt	Set a cust  m timestamp
+t  uch -r reference.txt target.txt	C  py timestamp fr  m an  ther file
+t  uch -c file.txt	Update timestamp   nly if the file exists
+t  uch -a file.txt	Update   nly access time
+t  uch -m file.txt	Update   nly m  dificati  n time
+
+
+mkdir
+The mkdir (make direct  ry) c  mmand is used t   create new direct  ries (f  lders) in the Linux file system.
+Syntax: mkdir [  PTI  NS] direct  ry_name
+ 	Creates a new direct  ry in the current l  cati  n.
+ 	Can als   create multiple direct  ries at   nce.
+

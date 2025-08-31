@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="./src/style/style.css">
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap" rel="stylesheet">
+
+  <title>Linux - GenAI Bot</title>
+</head>
+
+<body>
+  <main id="app">
+
+    <section class="chatbot-container">
+
+      <div class="chatbot-header">
+        <h1 class="heading">Generative AI Bot</h1>
+        <p class="sub-heading">Linux Knowledge Bank</p>
+      </div>
+
+      <div class="chatbot-conversation-container" id="chatbot-conversation-container"></div>
+
+      <form id="form" class="chatbot-input-container">
+        <input name="user-input" type="text" id="user-input" placeholder="Start asking..." required>
+        <button id="submit-btn" class="submit-btn">
+          <img src="send.svg" class="send-btn-icon">
+        </button>
+      </form>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

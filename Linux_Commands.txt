@@ -1,0 +1,469 @@
+terminal
+	is a graphical program that allows users to type commands
+shell 
+	is the software that interprets those commands
+
+echo - built-in command that displays text, variables, or special characters to the standard output
+    echo [option] [string]
+
+cal - calendar of current month
+cal 2025 - calendar of year 2025
+cal -y  - calendar of current year
+
+date - displays current date with time
+
+history - to see the history commands
+
+!2 -- to run 2 command listed from history
+
+!! -- to run recent command from history
+
+exit -- exit from terminal or close terminal
+
+clear - to clear the terminal
+
+ctrl + l - clear shortcut
+
+ctrl + alt + t = to open terminal
+
+
+which echo - a utility that helps identify the location of a program's(echo) executable file in a system
+
+echo $PATH - list of directories that the command line searches for programs on a computer. The directories are separated by colons.
+
+Redirection:
+
+0 - input stream
+1 - output stream
+2 - error stream
+
+> will overwrite a file before writing it.
+>> will append to what's already there
+
+cat 1> output.txt  &  cat > output.txt
+cat 1>> output.txt  &  cat >> output.txt
+
+cat 2> error.txt 
+cat 2>> error.txt
+
+cat 0< input.txt & cat < input.txt
+
+cat < input.txt > output.txt
+
+tty --> The tty command in Linux is used to display the file name of the terminal connected to the standard
+	--> /dev/pts/0
+
+cat < input.txt > /dev/pts/1
+
+----
+
+Piping:
+ piping is a powerful way to connect the output of one command to the input of another.
+
+The vertical bar (|) is used as the pipe operator.
+
+bash: command1 | command2
+
+tee
+
+xargs
+
+
+Aliases:
+
+.bash_aliases
+
+alias='cmd | cmd"
+
+
+--------------------------------------------------------------
+
+File System
+
+
+Read the file paths listed in firstSec_files.txt and move those files to the /FirstSec_Files directory
+IMPORTANT: Make sure you have directory already created i.e /FirstSec_Files, or else will loose all files
+Test it before moving it by adding "echo" just before "mv": xargs -a firstSec_files.txt -I {} echo mv {} /FirstSec_Files
+
+Command:
+xargs -a firstSec_files.txt -I {} mv {} /FirstSec_Files
+
+root@hostname:~$  --> The standard prompt for non-root users
+root@hostname:/#  --> The standard prompt for root users.
+~   --> Represents the User's Home Directory
+/   --> Represents the Root Directory
+
+
+pwd: print working directory
+
+ls ~ & ls /home/yogesh --> list home directory
+
+ls -F --> classify list(its add / at end for directory)
+
+
+ls -F > list.txt
+
+ls -l
+ls -lh
+ls -a
+
+cd & cd ~ & cd /home/yogesh - are same
+
+cd .
+cd ..
+
+every directory has the . & .. hidden folders
+
+Absolute path: start at the base(/) directory
+Relative paths: start from the current directory
+
+
+Tab usage, Tab auto completion
+
+
+
+File Extensions in Linux
+
+WildCards
+
+
+*
+  --> *.txt, ls *, ls D*
+ 
+?
+  --> ls EP???.txt
+
+[ ]
+ 
+  --> ls EP[0-9].txt or ls EP[1234567890] --> to match single digit after EP*
+  --> ls EP[0-9]*.txt --> matches multiple digits after EP*
+
+  --> ls EP[a-z] or EP[a-z]*
+  --> ls EP[A-Z] or EP[A-Z]*
+
+  --> ls [A-Z][A-Z][0-9][0-9][0-9].txt  --> EP704.txt EP733.txt
+
+
+Creating Files & Folders
+
+touch file1.txt  -- creates empty file called file1.txt
+
+mkdir  -> Make Directory/Create Folder
+  - mkdir TESTFILES
+
+mkdir -p TestFiles/Jan25/01 --> creating folder Testfiles -> Jan25 -> 01 
+
+
+note: don't create folder/files that includes spaces
+
+
+
+list no of folder in current directory
+ls -l | grep ^d | wc -l
+
+Brace Expansion
+
+mkdir project
+cd mkdir
+mkdir {jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec}_{2021,2022,2023,2024,2025}
+   -> this will create folder like jan2021, jan2022..., feb2021, feb2022... -> all the combination}
+
+touch {jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec}_{2021..2025}/file{1..100}.txt
+   -> it will create file from 'file1 till file100' in each of the combination of folders
+
+touch file{1,2,3,4,5}.txt  or touch file{1..5}.txt
+   -> create file1.txt to file5.txt at one short
+
+touch file{A,B,C,D}.txt or file{A..D}.txt, also file{F..L}.txt
+
+ls  {jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec}_{2021..2025}
+   -> list all the combinations of file.
+
+".." basically indicate "from to" e.g "1..5" i.e "from 1 to 5"4m
+
+----------
+
+Deleting Files & Folders:
+
+rm file1.txt
+rm file1.txt file2.txt
+rm *.txt
+rm file*
+rm *2*  --> removes the file which contains 2
+rm *.jpg
+rm *[2,3]*  ---> removes the file which contains 2 or 3
+rm file{1..4}.txt -- remove file from file1.txt to file4.txt
+
+removing directory
+
+rm -r folder
+rm -ri folder
+rmdir
+
+Coping Files & Folders
+cp file1.txt file2.txt
+cp file1.txt destFolder/
+cp file1 file2 destFolder/
+cp -r folder1 folder2
+
+Moving & Renaming Files & Folders
+
+mv oldfile.txt newfile.txt
+mv newfile.txt folder
+mv ~/Documents/folder  ./newfolder  ---> move 'folder' & same time rename it to newfolder, note 'notefolder should not exist
+mv oldfolder distinationFolder
+
+
+--------------------
+
+Editing Files using nano
+
+nano file.txt
+
+^X, ^C, ^W, ^O --> ctrl + X/C/W/O
+M-C,M-B,M-R  --> ctrl + alt + C/B/R
+
+
+----------
+
+locate command:
+
+locate file.txt
+locate foldername
+locate *.conf
+locate -i *.CONF
+locate -e/--existing .*conf
+locate --follow .*conf
+locate --limit 5 *.conf
+locate -S
+
+--follow & --existing : To help protect against error
+
+updatedb -- command updates the system database - mlocate
+  -- it requires admin privilege - so use sudo before any command that needs to run with admin privilege 
+
+sudo command:
+  --> use sudo before any command that needs to run with admin privilege 
+
+
+-----
+
+find command:
+find  --> by default it searches from current directory
+
+find 
+find ~/Desktop
+find .
+find . -maxdepth 3
+find . -type f for file or/ -type d for directory
+
+
+there are some more left...
+
+---------
+Viewing Files 
+
+cat file1.txt
+cat file1.txt file2.txt 
+cat file[1-2].txt
+cat file[1-2].txt >> output.txt
+
+tac file1.txt
+cat file[1-2].txt | tac
+
+rev file.txt
+cat file[1-2].txt | rev
+
+less
+head
+tail
+
+Sorting Data
+
+sort words.txt
+sort -r words.txt
+
+sort -n numbers.txt
+sort -nr numbers.txt
+
+sort -u numbers.txt
+
+ls -l /etc | head -n 20 | sort -k 5n - sorts numerically 
+ls -l /etc | head -n 20 | sort -k 5nr 
+ls -lh /etc | head -n 20 | sort -k 5h -- human readable sorting in col 5
+ls -lh /etc | head -n 20 | sort -k 5hr
+ls -lh /etc | head -n 20 | sort -k 6M -- sort by months from col 6
+
+
+---------------
+
+File Archiving & Compression
+
+before compress& first we create tar file & store all those file/folder to tar file
+
+tar -cvf our_archive.tar file1.txt file2.txt...
+
+tar -tf our_archive.tar 
+
+tar -xvf our_archive.tar 
+
+compress the tar
+
+
+gzip & bzip2
+
+gzip archive.tar   compress  ---> archive.tar.gz
+
+gunzip archive.tar.gz  - uncompress
+
+
+bzip2 archive.tar  - compress ---> archive.tar.bz2
+
+bunzip2 archive.tar.bz2  - uncompress
+
+
+zip achive.zip
+unzip archive.zip
+
+
+tar & compress at a same time:
+
+gzip:
+tar -cvzf updatedb.tar.gz database_* ----> -cv"z"f
+tar -xvzf updatedb.tar.gz            ----> -xv"z"f
+
+BZip2:
+tar -cvjf updatedb.tar.bz2 database_*
+tar -xvjf updatedb.tar.bz2 
+
+
+Bash Scripting:
+
+nano hello.sh
+
+#!/bin/bash
+echo "Hello World!";
+
+bash hello.sh
+
+----------
+
+nano myScript.sh
+
+#!/bin/bash
+
+mkdir ~/Desktop/magic
+cd ~/Desktop/magic
+touch file{1..100}.txt
+ls -lh ~/Desktop/magic
+
+bash myScript.sh
+
+----------
+
+nano backup.sh
+
+#!/bin/bash
+tar -czf backup.tar.gz ~/{Documents,Downloads,Desktop,Pictures,Videos} 2> /dev/null
+
+create our own command called backup & run script for backup.sh
+create bin/ folder in home directory move backup.sh & rename it to backup
+
+change backup file permission to executable
+chmod +x backup
+
+add bin folder path to .bashrc
+
+add below line in .bashrc
+PATH="$PATH:$HOME/bin"
+
+then we can run "backup" as command anywhere
+
+---
+
+Scheduling Automation using Cron
+
+crontab -e
+
+# m    h    dom    mon     dow     command
+  *    *    *       *       *      echo "Hello World!" >> ~/Desktop/hello.txt
+above config script runs every minute
+
+*/5 --> every 5min/5hours
+https://crontab.guru/  -- reference
+
+select-editor ----> this command helps to reset editor preference, if any command taking any editor by default
+
+
+-----------
+
+Apt-Cache:
+
+list software repository(available package) for apt-cache:
+ls /var/lib/apt/lists | less
+
+apt-cache show <package name>
+  --> information about package
+
+apt-cache search docx
+  --> list package related to docx
+
+
+sudo apt-get update --> update your cache
+
+sudo apt-get upgrade --> upgrades all the software on your system
+
+Note: "update" cache before "upgrade", or else software's won't update to latest
+
+xeyes:
+sudo apt-get install x11-apps
+
+sudo apt remove <package>  --> just remove the package
+
+sudo apt purge <package>   --> removes package along with its configuration
+
+sudo apt autoremove  - Remove automatically all unused packages & unused dependencies 
+
+
+sudo apt clean --> Erase downloaded archive files
+stored archive files path: /var/cache/apt/achives
+
+
+
+ Most used commands apt-get: (also can be used with apt) 
+  update - Retrieve new lists of packages
+  upgrade - Perform an upgrade
+  install - Install new packages (pkg is libc6 not libc6.deb)
+  reinstall - Reinstall packages (pkg is libc6 not libc6.deb)
+  remove - Remove packages
+  purge - Remove packages and config files
+  autoremove - Remove automatically all unused packages
+  dist-upgrade - Distribution upgrade, see apt-get(8)
+  dselect-upgrade - Follow dselect selections
+  build-dep - Configure build-dependencies for source packages
+  satisfy - Satisfy dependency strings
+  clean - Erase downloaded archive files
+  autoclean - Erase old downloaded archive files
+  check - Verify that there are no broken dependencies
+  source - Download source archives
+  download - Download the binary package into the current directory
+  changelog - Download and display the changelog for the given package
+
+Most used commands: apt-cache( also can be used with apt)
+  showsrc - Show source records
+  search - Search the package list for a regex pattern
+  depends - Show raw dependency information for a package
+  rdepends - Show reverse dependency information for a package
+  show - Show a readable record for the package
+  pkgnames - List the names of all packages in the system
+  policy - Show policy settings
+
+
+
+
+
+
+ 
+newman run C://Natours.postman_collection.json --reporters cli,htmlextra --reporter-htmlextra-export C://mycollection.html
+
+
